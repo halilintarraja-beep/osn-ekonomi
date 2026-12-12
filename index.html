@@ -1,112 +1,271 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latihan OSN Ekonomi</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6fb;color:#1d2433}
-.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
-header h1{margin:0 0 4px;font-size:1.6rem}
-header p{margin:0 0 20px;color:#5b6475}
-.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(20,30,60,.07)}
-.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#5b6475;margin-bottom:10px}
-.bar{height:6px;background:#e6e9f2;border-radius:99px;overflow:hidden;margin-bottom:18px}
-.bar div{height:100%;background:#2f6fec;width:0;transition:width .3s}
-.q{font-size:1.1rem;font-weight:600;margin:0 0 16px;line-height:1.5}
-.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:0 0 10px;border:1.5px solid #dfe3ee;border-radius:10px;background:#fff;font-size:1rem;cursor:pointer;color:inherit}
-.opt:hover:not(:disabled){border-color:#2f6fec;background:#f3f7ff}
-.opt.benar{border-color:#1f9d55;background:#e9f8ef}
-.opt.salah{border-color:#d64545;background:#fdeeee}
-.opt:disabled{cursor:default}
-.bahas{display:none;margin-top:6px;padding:12px 14px;border-radius:10px;background:#f6f8fc;border-left:4px solid #2f6fec;line-height:1.5}
-.btn{margin-top:16px;padding:12px 20px;border:0;border-radius:10px;background:#2f6fec;color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
-.btn:disabled{background:#a9bdf0;cursor:default}
-.hasil{text-align:center}
-.skor{font-size:3rem;font-weight:800;color:#2f6fec;margin:8px 0}
-footer{text-align:center;color:#8a92a3;font-size:.85rem;margin-top:24px}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab Ekonomi OSN</title>
+<meta name="description" content="Belajar Olimpiade Sains Nasional Ekonomi: materi Mankiw & Pindyck, soal hitungan tak terbatas, tryout berwaktu, lab grafik, kartu rumus, dan ruang baca buku dengan bookmark.">
+<meta name="theme-color" content="#0e1433">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{const t=localStorage.getItem('osnlab.theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>Latihan OSN Ekonomi</h1>
-<p>Kerjakan soal pilihan ganda, lalu baca pembahasannya.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5zM12 6v13.5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l1.5-1.5"/></symbol>
+  <symbol id="i-read" viewBox="0 0 24 24"><path d="M6 2.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V3.5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 3v17.5H21"/><path d="M6.5 6.5c3 8 7 10.5 12.5 11"/><path d="M6.5 17c4-1 8.5-4.5 12-11"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4.4 0 7.5-3 7.5-7.2 0-3.6-2.3-6-4.3-8.3-.4 2-1.4 3.4-2.9 4C12.6 7 11.2 4.3 8.5 2c.3 3.6-4 6.6-4 12.8C4.5 19 7.6 22 12 22z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16 16"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L20 7"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.6 6.8.4-5.3 4.3 1.8 6.7L12 16.7l-5.5 3.8 1.8-6.7L3 9.5l6.8-.4z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<!-- ===== Sidebar (desktop) ===== -->
+<aside class="rail" aria-label="Navigasi utama">
+  <a class="brand" href="#beranda" aria-label="Lab Ekonomi OSN, beranda">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5bfd"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><path d="M10 10c4 13 10 18 20 20" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M10 30c8-2 15-8 20-20" stroke="#ffbf2e" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="20.2" cy="22.6" r="3" fill="#ff6a3d" stroke="#fff" stroke-width="1.6"/></svg></span>
+    <span><b>Lab Ekonomi</b><small>Persiapan OSN</small></span>
+  </a>
+  <nav class="rail-nav">
+    <a href="#beranda" data-nav="beranda"><svg><use href="#i-home"/></svg>Beranda</a>
+    <a href="#materi" data-nav="materi"><svg><use href="#i-book"/></svg>Materi</a>
+    <a href="#latihan" data-nav="latihan"><svg><use href="#i-target"/></svg>Latihan</a>
+    <a href="#tryout" data-nav="tryout"><svg><use href="#i-timer"/></svg>Tryout</a>
+    <a href="#baca" data-nav="baca"><svg><use href="#i-read"/></svg>Ruang baca</a>
+    <a href="#lab" data-nav="lab"><svg><use href="#i-chart"/></svg>Lab grafik</a>
+    <a href="#kartu" data-nav="kartu"><svg><use href="#i-cards"/></svg>Kartu rumus</a>
+    <a href="#progres" data-nav="progres"><svg><use href="#i-trend"/></svg>Progres</a>
+  </nav>
+  <div class="rail-foot">
+    <div class="streak-chip" id="rail-streak"></div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Ganti tema terang/gelap"><svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg></button>
+  </div>
+</aside>
+
+<!-- ===== Top bar (mobile) ===== -->
+<header class="mbar">
+  <a class="brand" href="#beranda" aria-label="Beranda"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M10 10c4 13 10 18 20 20" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M10 30c8-2 15-8 20-20" stroke="#ffbf2e" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="20.2" cy="22.6" r="3" fill="#ff6a3d" stroke="#fff" stroke-width="1.6"/></svg></span><b>Lab Ekonomi</b></a>
+  <span class="mbar-title" id="mbar-title"></span>
+  <button class="icon-btn theme-btn" type="button" aria-label="Ganti tema terang/gelap"><svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg></button>
 </header>
-<div class="card" id="app"></div>
-<footer>Dibuat untuk latihan OSN Ekonomi</footer>
+
+<main id="main">
+  <!-- BERANDA -->
+  <section class="view" id="v-beranda" data-title="Beranda">
+    <div class="hero">
+      <div class="hero-blob b1"></div><div class="hero-blob b2"></div><div class="hero-blob b3"></div>
+      <div class="hero-copy">
+        <p class="hero-hi" id="hero-hi">Halo</p>
+        <h1>Kuasai ekonomi OSN, <em>satu kurva</em> setiap hari.</h1>
+        <p class="hero-sub">Materi dari Mankiw, Pindyck &amp; CORE, soal hitungan yang tak pernah habis, tryout berwaktu, dan ruang baca dengan bookmark, semua di satu tempat.</p>
+        <div class="hero-cta">
+          <a class="btn sun big" href="#latihan">Mulai latihan</a>
+          <a class="btn glass big" href="#baca"><svg><use href="#i-read"/></svg>Ruang baca</a>
+        </div>
+        <div class="hero-chips" id="hero-chips"></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 300" class="sd-anim">
+          <defs>
+            <linearGradient id="gD" x1="0" x2="1"><stop offset="0" stop-color="#8aa0ff"/><stop offset="1" stop-color="#4f6cff"/></linearGradient>
+            <linearGradient id="gS" x1="0" x2="1"><stop offset="0" stop-color="#ffb199"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient>
+            <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="rgba(255,255,255,.14)"/></pattern>
+          </defs>
+          <rect x="34" y="14" width="310" height="252" fill="url(#dots)"/>
+          <path d="M34 14v252h312" class="ax"/>
+          <text x="22" y="24" class="axl">P</text><text x="340" y="286" class="axl">Q</text>
+          <polygon class="cs" points="34,44 34,140 168,140"/>
+          <polygon class="ps" points="34,140 34,236 168,140"/>
+          <path class="cv d" d="M34 44 L316 246"/>
+          <path class="cv s" d="M34 236 L316 34"/>
+          <path class="cv s2" d="M34 196 L290 13"/>
+          <path class="guide" d="M168 140V266M168 140H34"/>
+          <circle class="eq-ring" cx="168" cy="140" r="8"/>
+          <circle class="eq" cx="168" cy="140" r="6"/>
+          <text x="300" y="232" class="cl d">D</text><text x="300" y="58" class="cl s">S</text><text x="250" y="24" class="cl s2t">S + t</text>
+        </svg>
+        <span class="float f1">MR = MC</span>
+        <span class="float f2">ε = %ΔQ / %ΔP</span>
+        <span class="float f3">Y = C + I + G + NX</span>
+      </div>
+    </div>
+
+    <div class="tiles" id="home-tiles"></div>
+
+    <div class="home-grid">
+      <div class="card tip" id="home-tip"></div>
+      <div class="card" id="home-weak"></div>
+    </div>
+
+    <h2 class="sec-h">Jelajahi</h2>
+    <div class="feature-grid">
+      <a class="feature" href="#materi" style="--c:var(--brand)"><span class="f-ic"><svg><use href="#i-book"/></svg></span><b>Materi</b><span>23 topik dengan inti konsep, rumus, jebakan, dan halaman buku yang tepat.</span></a>
+      <a class="feature" href="#latihan" style="--c:var(--coral)"><span class="f-ic"><svg><use href="#i-target"/></svg></span><b>Latihan</b><span>107 soal konsep gaya OSN plus 40 jenis soal hitungan acak, lengkap dengan langkah.</span></a>
+      <a class="feature" href="#tryout" style="--c:var(--violet)"><span class="f-ic"><svg><use href="#i-timer"/></svg></span><b>Tryout</b><span>Simulasi berwaktu 10–30 soal dengan nilai per topik dan pembahasan.</span></a>
+      <a class="feature" href="#baca" style="--c:var(--sun-ink)"><span class="f-ic"><svg><use href="#i-read"/></svg></span><b>Ruang baca</b><span>Baca PDF Mankiw/Pindyck di sini, lompat ke bab, simpan bookmark &amp; catatan.</span></a>
+      <a class="feature" href="#lab" style="--c:var(--mint)"><span class="f-ic"><svg><use href="#i-chart"/></svg></span><b>Lab grafik</b><span>Geser pajak, subsidi, harga maks/min, dan lihat surplus &amp; DWL berubah.</span></a>
+      <a class="feature" href="#kartu" style="--c:var(--rose)"><span class="f-ic"><svg><use href="#i-cards"/></svg></span><b>Kartu rumus</b><span>91 rumus dengan sistem Leitner supaya hafal jangka panjang.</span></a>
+    </div>
+  </section>
+
+  <!-- MATERI -->
+  <section class="view" id="v-materi" data-title="Materi" hidden>
+    <header class="page-h"><p class="eyebrow">Materi</p><h1>Peta materi OSN Ekonomi</h1><p class="lede">Pilih topik untuk melihat inti konsep, rumus, jebakan soal, dan bacaan yang langsung membuka halaman bukunya di ruang baca.</p></header>
+    <div class="stats" id="materi-status"></div>
+    <div class="mobile-pick"><label for="topic-select" class="eyebrow">Pilih topik</label><select id="topic-select"></select></div>
+    <div class="materi">
+      <nav class="card tlist" id="topic-list" aria-label="Daftar topik"></nav>
+      <article class="detail" id="topic-detail"></article>
+    </div>
+  </section>
+
+  <!-- LATIHAN -->
+  <section class="view" id="v-latihan" data-title="Latihan" hidden>
+    <header class="page-h"><p class="eyebrow">Latihan</p><h1>Latihan tanpa batas</h1></header>
+    <div class="toolbar card slim">
+      <label for="lat-topic" class="sr">Topik</label><select id="lat-topic"></select>
+      <div class="seg" id="lat-mode" role="group" aria-label="Jenis soal"><button data-m="campur">Campur</button><button data-m="hitung">Hitungan</button><button data-m="konsep">Konsep</button></div>
+      <span class="grow"></span>
+      <span class="score-line" id="lat-score"></span>
+      <button class="btn" id="lat-skip">Lewati</button>
+    </div>
+    <div class="card qcard" id="lat-card"></div>
+    <p class="muted small">Soal hitungan dibangkitkan acak dengan angka yang selalu baru. Jawaban desimal boleh memakai koma atau titik; selisih pembulatan kecil (±0,5%) tetap dianggap benar.</p>
+  </section>
+
+  <!-- TRYOUT -->
+  <section class="view" id="v-tryout" data-title="Tryout" hidden><div class="to-body view"></div></section>
+
+  <!-- RUANG BACA -->
+  <section class="view" id="v-baca" data-title="Ruang baca" hidden>
+    <div class="reader" id="reader">
+      <aside class="r-panel" id="r-panel" aria-label="Rak buku, daftar isi, dan bookmark">
+        <div class="r-panel-h">
+          <div class="seg full" role="tablist" id="r-tabs">
+            <button role="tab" data-tab="rak" aria-pressed="true">Rak</button>
+            <button role="tab" data-tab="isi" aria-pressed="false">Daftar isi</button>
+            <button role="tab" data-tab="bm" aria-pressed="false">Bookmark <span class="count" id="r-bm-count"></span></button>
+          </div>
+          <button class="icon-btn r-close" id="r-close" type="button" aria-label="Tutup panel"><svg><use href="#i-x"/></svg></button>
+        </div>
+        <div class="r-panel-b" id="r-panel-b"></div>
+      </aside>
+      <div class="r-main">
+        <div class="r-bar">
+          <button class="icon-btn r-open" id="r-open" type="button" aria-label="Buka panel rak & bookmark"><svg><use href="#i-list"/></svg></button>
+          <div class="r-title" id="r-title"><b>Ruang baca</b><span>Pilih buku di rak</span></div>
+          <div class="r-nav">
+            <button class="icon-btn" id="r-prev" type="button" aria-label="Halaman sebelumnya"><svg><use href="#i-left"/></svg></button>
+            <label class="r-page"><span class="sr">Halaman</span><input id="r-page" inputmode="numeric" autocomplete="off" value="1"><span id="r-total">/ –</span></label>
+            <button class="icon-btn" id="r-next" type="button" aria-label="Halaman berikutnya"><svg><use href="#i-right"/></svg></button>
+          </div>
+          <div class="r-tools">
+            <button class="icon-btn" id="r-zout" type="button" aria-label="Perkecil"><svg><use href="#i-minus"/></svg></button>
+            <span class="r-zoom" id="r-zoom">100%</span>
+            <button class="icon-btn" id="r-zin" type="button" aria-label="Perbesar"><svg><use href="#i-plus"/></svg></button>
+            <button class="icon-btn" id="r-fit" type="button" aria-label="Pas lebar layar"><svg><use href="#i-expand"/></svg></button>
+            <button class="icon-btn" id="r-night" type="button" aria-label="Mode baca malam" aria-pressed="false"><svg><use href="#i-moon"/></svg></button>
+            <button class="btn bm-btn" id="r-bm" type="button" aria-pressed="false"><svg><use href="#i-read"/></svg><span>Bookmark</span></button>
+          </div>
+        </div>
+        <div class="r-chapter" id="r-chapter"></div>
+        <div class="r-stage" id="r-stage"></div>
+        <div class="bm-pop card" id="bm-pop" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAB -->
+  <section class="view" id="v-lab" data-title="Lab grafik" hidden>
+    <header class="page-h"><p class="eyebrow">Lab grafik</p><h1>Mainkan kurvanya</h1><p class="lede">Atur permintaan, penawaran, dan kebijakan pemerintah. Grafik dan angka surplus berubah seketika.</p></header>
+    <div class="lab">
+      <div class="card chart"><div id="lab-chart"></div><p class="legend"><span class="lg" style="background:var(--demand-soft);border:1px solid var(--demand)"></span>Surplus konsumen<span class="lg" style="background:var(--supply-soft);border:1px solid var(--supply);margin-left:8px"></span>Surplus produsen<span class="lg" style="background:var(--gov-soft);border:1px solid var(--gov);margin-left:8px"></span>Pemerintah<span class="lg" style="background:var(--bad-soft);border:1px solid var(--bad);margin-left:8px"></span>Deadweight loss</p></div>
+      <div class="controls"><div class="card controls" id="lab-controls"></div><div class="card" id="lab-out"></div></div>
+    </div>
+    <div class="card">
+      <h2>Kalkulator oligopoli</h2>
+      <p class="lede" style="margin:6px 0 14px">Bandingkan hasil pasar dari satu permintaan linear dan MC konstan yang sama: persaingan sempurna, Bertrand, Cournot, Stackelberg, dan kartel.</p>
+      <div class="oligo-in" id="oligo-in"></div>
+      <div id="oligo-out"></div>
+    </div>
+  </section>
+
+  <!-- KARTU -->
+  <section class="view" id="v-kartu" data-title="Kartu rumus" hidden>
+    <header class="page-h"><p class="eyebrow">Kartu rumus</p><h1>Hafalkan rumus dengan Leitner</h1></header>
+    <div class="toolbar card slim"><label for="k-topic" class="sr">Dek</label><select id="k-topic"></select><span class="grow"></span><span class="score-line" id="k-due"></span></div>
+    <div id="k-card"></div>
+    <div class="boxes" id="k-boxes"></div>
+    <p class="muted small">Kartu yang hafal naik kotak dan diulang makin jarang (1, 2, 4, 8, 16 hari); kartu yang lupa kembali ke kotak 1.</p>
+  </section>
+
+  <!-- PROGRES -->
+  <section class="view" id="v-progres" data-title="Progres" hidden>
+    <header class="page-h"><p class="eyebrow">Progres</p><h1>Perjalanan belajarmu</h1></header>
+    <div class="stats" id="p-stats"></div>
+    <div class="prog">
+      <div class="card"><h2>Penguasaan per topik</h2><p class="muted small" style="margin:4px 0 16px">Akurasi dari semua latihan &amp; tryout. Angka dalam kurung = jumlah soal.</p><div id="p-bars"></div></div>
+      <div class="side">
+        <div class="card"><h2>Latih berikutnya</h2><ul class="recs" id="p-next"></ul></div>
+        <div class="card"><h2>14 hari terakhir</h2><div id="p-days"></div></div>
+        <div class="card"><h2>Arsip soal di Drive</h2><ul class="arsip" id="p-arsip"></ul></div>
+        <div class="card"><div class="danger-zone"><span class="muted small">Progres, bookmark, dan PDF tersimpan di browser ini saja.</span><button class="btn danger" id="p-reset">Hapus progres</button></div>
+          <div class="confirm" id="p-confirm" hidden style="margin-top:12px"><p>Semua statistik, kartu, dan riwayat tryout akan dihapus (bookmark tetap).</p><button class="btn danger" id="p-reset-yes">Ya, hapus</button><button class="btn" id="p-reset-no">Batal</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">Disusun dari Drive OSN-mu: Mankiw <i>Principles of Economics</i>, Pindyck &amp; Rubinfeld <i>Microeconomics</i> (ed. 9), CORE <i>The Economy</i>, silabus pelatihan OSP, dan soal OSN/OSP 2022–2025. PDF buku tidak diunggah ke situs ini; ruang baca membuka file dari perangkatmu sendiri.</footer>
+</main>
+
+<!-- ===== Bottom nav (mobile) ===== -->
+<nav class="bnav" aria-label="Navigasi">
+  <a href="#beranda" data-nav="beranda"><svg><use href="#i-home"/></svg><span>Beranda</span></a>
+  <a href="#materi" data-nav="materi"><svg><use href="#i-book"/></svg><span>Materi</span></a>
+  <a href="#latihan" data-nav="latihan"><svg><use href="#i-target"/></svg><span>Latihan</span></a>
+  <a href="#baca" data-nav="baca"><svg><use href="#i-read"/></svg><span>Baca</span></a>
+  <button type="button" id="more-btn" aria-expanded="false" aria-controls="more-sheet"><svg><use href="#i-dots"/></svg><span>Lainnya</span></button>
+</nav>
+<div class="sheet" id="more-sheet" hidden>
+  <div class="sheet-in">
+    <a href="#tryout" data-nav="tryout"><svg><use href="#i-timer"/></svg>Tryout</a>
+    <a href="#lab" data-nav="lab"><svg><use href="#i-chart"/></svg>Lab grafik</a>
+    <a href="#kartu" data-nav="kartu"><svg><use href="#i-cards"/></svg>Kartu rumus</a>
+    <a href="#progres" data-nav="progres"><svg><use href="#i-trend"/></svg>Progres</a>
+  </div>
 </div>
-<script>
-const soal = [
-{q:"Masalah pokok ekonomi modern yang menyangkut 'untuk siapa barang diproduksi' berkaitan dengan...",
-o:["Jenis barang yang diproduksi","Cara memproduksi barang","Distribusi hasil produksi","Jumlah faktor produksi"],a:2,
-b:"Pertanyaan 'for whom' berkaitan dengan bagaimana hasil produksi didistribusikan kepada masyarakat."},
-{q:"Biaya peluang (opportunity cost) adalah...",
-o:["Total biaya produksi","Nilai alternatif terbaik yang dikorbankan","Biaya tetap ditambah biaya variabel","Biaya yang sudah terlanjur dikeluarkan"],a:1,
-b:"Opportunity cost adalah nilai dari alternatif terbaik berikutnya yang dikorbankan saat membuat pilihan."},
-{q:"Fungsi permintaan Qd = 100 - 2P dan fungsi penawaran Qs = -20 + 4P. Harga keseimbangannya adalah...",
-o:["10","20","30","40"],a:1,
-b:"Keseimbangan: 100 - 2P = -20 + 4P, sehingga 120 = 6P dan P = 20. Jumlah keseimbangan Q = 100 - 40 = 60."},
-{q:"Jika harga naik dari 10 menjadi 12 dan jumlah diminta turun dari 100 menjadi 80, elastisitas permintaannya (metode sederhana) adalah...",
-o:["0,5 (inelastis)","1 (uniter)","1,5 (elastis)","2 (elastis)"],a:1,
-b:"%ΔQ = -20/100 = -20%, %ΔP = 2/10 = 20%. Ed = |-20%/20%| = 1, jadi elastis uniter."},
-{q:"Pasar yang hanya memiliki satu pembeli disebut...",
-o:["Monopoli","Oligopoli","Monopsoni","Duopoli"],a:2,
-b:"Monopsoni adalah pasar dengan satu pembeli. Monopoli adalah pasar dengan satu penjual."},
-{q:"Kebijakan bank sentral menaikkan suku bunga acuan bertujuan untuk...",
-o:["Meningkatkan jumlah uang beredar","Menekan inflasi","Mendorong ekspor","Menambah pengeluaran pemerintah"],a:1,
-b:"Kenaikan suku bunga adalah kebijakan moneter kontraktif yang mengurangi jumlah uang beredar sehingga menekan inflasi."},
-{q:"Diketahui konsumsi C = 200 + 0,75Y. Besarnya angka pengganda (multiplier) investasi adalah...",
-o:["0,75","1,33","3","4"],a:3,
-b:"MPC = 0,75, sehingga multiplier = 1 / (1 - MPC) = 1 / 0,25 = 4."},
-{q:"Pengangguran yang terjadi karena pekerja sedang berpindah atau mencari pekerjaan yang lebih baik disebut...",
-o:["Pengangguran struktural","Pengangguran friksional","Pengangguran siklis","Pengangguran musiman"],a:1,
-b:"Pengangguran friksional terjadi karena proses transisi atau pencarian kerja, bukan karena kekurangan lapangan kerja."},
-{q:"Dalam akuntansi, persamaan dasar akuntansi adalah...",
-o:["Aset = Liabilitas + Ekuitas","Aset = Pendapatan - Beban","Ekuitas = Aset + Liabilitas","Liabilitas = Aset + Ekuitas"],a:0,
-b:"Persamaan dasar akuntansi: Aset = Liabilitas + Ekuitas."},
-{q:"Suatu negara dikatakan memiliki keunggulan komparatif dalam memproduksi suatu barang jika...",
-o:["Dapat memproduksi lebih banyak barang tersebut","Biaya peluang produksinya lebih rendah","Memiliki sumber daya alam paling banyak","Harga jual barangnya paling tinggi"],a:1,
-b:"Keunggulan komparatif (David Ricardo) didasarkan pada biaya peluang yang lebih rendah, bukan jumlah produksi absolut."}
-];
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-let i = 0, skor = 0, dijawab = false;
-const app = document.getElementById("app");
-
-function tampil(){
-  if(i >= soal.length){ return selesai(); }
-  const s = soal[i]; dijawab = false;
-  app.innerHTML =
-    '<div class="meta"><span>Soal ' + (i+1) + ' dari ' + soal.length + '</span><span>Skor: ' + skor + '</span></div>' +
-    '<div class="bar"><div style="width:' + (i/soal.length*100) + '%"></div></div>' +
-    '<p class="q">' + s.q + '</p>' +
-    s.o.map(function(t,k){ return '<button class="opt" data-k="' + k + '">' + String.fromCharCode(65+k) + '. ' + t + '</button>'; }).join('') +
-    '<div class="bahas" id="bahas"><b>Pembahasan:</b> ' + s.b + '</div>' +
-    '<button class="btn" id="lanjut" disabled>' + (i === soal.length-1 ? 'Lihat hasil' : 'Soal berikutnya') + '</button>';
-  app.querySelectorAll(".opt").forEach(function(btn){ btn.onclick = function(){ jawab(+btn.dataset.k); }; });
-  document.getElementById("lanjut").onclick = function(){ i++; tampil(); };
-}
-
-function jawab(k){
-  if(dijawab) return; dijawab = true;
-  const s = soal[i];
-  const opts = app.querySelectorAll(".opt");
-  opts.forEach(function(b){ b.disabled = true; });
-  opts[s.a].classList.add("benar");
-  if(k === s.a){ skor++; } else { opts[k].classList.add("salah"); }
-  document.getElementById("bahas").style.display = "block";
-  document.getElementById("lanjut").disabled = false;
-}
-
-function selesai(){
-  const persen = Math.round(skor/soal.length*100);
-  const pesan = persen >= 80 ? "Mantap, siap OSN!" : persen >= 50 ? "Lumayan, terus latihan!" : "Ayo pelajari lagi pembahasannya.";
-  app.innerHTML = '<div class="hasil"><p>Skor kamu</p><div class="skor">' + skor + ' / ' + soal.length + '</div><p>' + pesan + '</p><button class="btn" id="ulang">Ulangi</button></div>';
-  document.getElementById("ulang").onclick = function(){ i = 0; skor = 0; tampil(); };
-}
-
-tampil();
-</script>
+<script src="assets/gen.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/books.js"></script>
+<script src="assets/reader.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
