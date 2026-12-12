@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan OSN Ekonomi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6fb;color:#1d2433}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+header h1{margin:0 0 4px;font-size:1.6rem}
+header p{margin:0 0 20px;color:#5b6475}
+.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(20,30,60,.07)}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#5b6475;margin-bottom:10px}
+.bar{height:6px;background:#e6e9f2;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar div{height:100%;background:#2f6fec;width:0;transition:width .3s}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 16px;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:0 0 10px;border:1.5px solid #dfe3ee;border-radius:10px;background:#fff;font-size:1rem;cursor:pointer;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6fec;background:#f3f7ff}
+.opt.benar{border-color:#1f9d55;background:#e9f8ef}
+.opt.salah{border-color:#d64545;background:#fdeeee}
+.opt:disabled{cursor:default}
+.bahas{display:none;margin-top:6px;padding:12px 14px;border-radius:10px;background:#f6f8fc;border-left:4px solid #2f6fec;line-height:1.5}
+.btn{margin-top:16px;padding:12px 20px;border:0;border-radius:10px;background:#2f6fec;color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
+.btn:disabled{background:#a9bdf0;cursor:default}
+.hasil{text-align:center}
+.skor{font-size:3rem;font-weight:800;color:#2f6fec;margin:8px 0}
+footer{text-align:center;color:#8a92a3;font-size:.85rem;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Latihan OSN Ekonomi</h1>
+<p>Kerjakan soal pilihan ganda, lalu baca pembahasannya.</p>
+</header>
+<div class="card" id="app"></div>
+<footer>Dibuat untuk latihan OSN Ekonomi</footer>
+</div>
+<script>
+const soal = [
+{q:"Masalah pokok ekonomi modern yang menyangkut 'untuk siapa barang diproduksi' berkaitan dengan...",
+o:["Jenis barang yang diproduksi","Cara memproduksi barang","Distribusi hasil produksi","Jumlah faktor produksi"],a:2,
+b:"Pertanyaan 'for whom' berkaitan dengan bagaimana hasil produksi didistribusikan kepada masyarakat."},
+{q:"Biaya peluang (opportunity cost) adalah...",
+o:["Total biaya produksi","Nilai alternatif terbaik yang dikorbankan","Biaya tetap ditambah biaya variabel","Biaya yang sudah terlanjur dikeluarkan"],a:1,
+b:"Opportunity cost adalah nilai dari alternatif terbaik berikutnya yang dikorbankan saat membuat pilihan."},
+{q:"Fungsi permintaan Qd = 100 - 2P dan fungsi penawaran Qs = -20 + 4P. Harga keseimbangannya adalah...",
+o:["10","20","30","40"],a:1,
+b:"Keseimbangan: 100 - 2P = -20 + 4P, sehingga 120 = 6P dan P = 20. Jumlah keseimbangan Q = 100 - 40 = 60."},
+{q:"Jika harga naik dari 10 menjadi 12 dan jumlah diminta turun dari 100 menjadi 80, elastisitas permintaannya (metode sederhana) adalah...",
+o:["0,5 (inelastis)","1 (uniter)","1,5 (elastis)","2 (elastis)"],a:1,
+b:"%ΔQ = -20/100 = -20%, %ΔP = 2/10 = 20%. Ed = |-20%/20%| = 1, jadi elastis uniter."},
+{q:"Pasar yang hanya memiliki satu pembeli disebut...",
+o:["Monopoli","Oligopoli","Monopsoni","Duopoli"],a:2,
+b:"Monopsoni adalah pasar dengan satu pembeli. Monopoli adalah pasar dengan satu penjual."},
+{q:"Kebijakan bank sentral menaikkan suku bunga acuan bertujuan untuk...",
+o:["Meningkatkan jumlah uang beredar","Menekan inflasi","Mendorong ekspor","Menambah pengeluaran pemerintah"],a:1,
+b:"Kenaikan suku bunga adalah kebijakan moneter kontraktif yang mengurangi jumlah uang beredar sehingga menekan inflasi."},
+{q:"Diketahui konsumsi C = 200 + 0,75Y. Besarnya angka pengganda (multiplier) investasi adalah...",
+o:["0,75","1,33","3","4"],a:3,
+b:"MPC = 0,75, sehingga multiplier = 1 / (1 - MPC) = 1 / 0,25 = 4."},
+{q:"Pengangguran yang terjadi karena pekerja sedang berpindah atau mencari pekerjaan yang lebih baik disebut...",
+o:["Pengangguran struktural","Pengangguran friksional","Pengangguran siklis","Pengangguran musiman"],a:1,
+b:"Pengangguran friksional terjadi karena proses transisi atau pencarian kerja, bukan karena kekurangan lapangan kerja."},
+{q:"Dalam akuntansi, persamaan dasar akuntansi adalah...",
+o:["Aset = Liabilitas + Ekuitas","Aset = Pendapatan - Beban","Ekuitas = Aset + Liabilitas","Liabilitas = Aset + Ekuitas"],a:0,
+b:"Persamaan dasar akuntansi: Aset = Liabilitas + Ekuitas."},
+{q:"Suatu negara dikatakan memiliki keunggulan komparatif dalam memproduksi suatu barang jika...",
+o:["Dapat memproduksi lebih banyak barang tersebut","Biaya peluang produksinya lebih rendah","Memiliki sumber daya alam paling banyak","Harga jual barangnya paling tinggi"],a:1,
+b:"Keunggulan komparatif (David Ricardo) didasarkan pada biaya peluang yang lebih rendah, bukan jumlah produksi absolut."}
+];
+
+let i = 0, skor = 0, dijawab = false;
+const app = document.getElementById("app");
+
+function tampil(){
+  if(i >= soal.length){ return selesai(); }
+  const s = soal[i]; dijawab = false;
+  app.innerHTML =
+    '<div class="meta"><span>Soal ' + (i+1) + ' dari ' + soal.length + '</span><span>Skor: ' + skor + '</span></div>' +
+    '<div class="bar"><div style="width:' + (i/soal.length*100) + '%"></div></div>' +
+    '<p class="q">' + s.q + '</p>' +
+    s.o.map(function(t,k){ return '<button class="opt" data-k="' + k + '">' + String.fromCharCode(65+k) + '. ' + t + '</button>'; }).join('') +
+    '<div class="bahas" id="bahas"><b>Pembahasan:</b> ' + s.b + '</div>' +
+    '<button class="btn" id="lanjut" disabled>' + (i === soal.length-1 ? 'Lihat hasil' : 'Soal berikutnya') + '</button>';
+  app.querySelectorAll(".opt").forEach(function(btn){ btn.onclick = function(){ jawab(+btn.dataset.k); }; });
+  document.getElementById("lanjut").onclick = function(){ i++; tampil(); };
+}
+
+function jawab(k){
+  if(dijawab) return; dijawab = true;
+  const s = soal[i];
+  const opts = app.querySelectorAll(".opt");
+  opts.forEach(function(b){ b.disabled = true; });
+  opts[s.a].classList.add("benar");
+  if(k === s.a){ skor++; } else { opts[k].classList.add("salah"); }
+  document.getElementById("bahas").style.display = "block";
+  document.getElementById("lanjut").disabled = false;
+}
+
+function selesai(){
+  const persen = Math.round(skor/soal.length*100);
+  const pesan = persen >= 80 ? "Mantap, siap OSN!" : persen >= 50 ? "Lumayan, terus latihan!" : "Ayo pelajari lagi pembahasannya.";
+  app.innerHTML = '<div class="hasil"><p>Skor kamu</p><div class="skor">' + skor + ' / ' + soal.length + '</div><p>' + pesan + '</p><button class="btn" id="ulang">Ulangi</button></div>';
+  document.getElementById("ulang").onclick = function(){ i = 0; skor = 0; tampil(); };
+}
+
+tampil();
+</script>
+</body>
+</html>
