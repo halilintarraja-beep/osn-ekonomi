@@ -40,7 +40,7 @@
 
   /* ---------- Sumber soal ---------- */
   function bankItem(b) {
-    const order = shuffle([0, 1, 2, 3, 4]);
+    const order = shuffle(b.o.map((_, i) => i));
     return { kind: 'mcq', topic: b.t, src: b.s, q: b.q, choices: order.map((i) => b.o[i]), a: order.indexOf(b.a), steps: [b.e] };
   }
   function genItem(g) {
