@@ -512,6 +512,7 @@
     const days = []; for (let i = 13; i >= 0; i--) { const d = ymd(new Date(Date.now() - i * 86400000)); days.push([d, S.days[d] || { n: 0, c: 0 }]); }
     const mx = Math.max(5, ...days.map(([, v]) => v.n));
     $('#p-days').innerHTML = `<svg viewBox="0 0 420 120" role="img" aria-label="Jumlah soal per hari, 14 hari terakhir">${days.map(([d, v], i) => { const h = (v.n / mx) * 84, hc = (v.c / mx) * 84, xx = 8 + i * 29.5; return `<rect class="day-all" x="${xx}" y="${96 - h}" width="20" height="${h}" rx="2"/><rect class="day-ok" x="${xx}" y="${96 - hc}" width="20" height="${hc}" rx="2"/>${i % 2 === 1 || i === 13 ? `<text class="tk" x="${xx + 10}" y="114" text-anchor="middle">${+d.slice(8)}</text>` : ''}`; }).join('')}<line class="axis" x1="4" x2="416" y1="96" y2="96"/></svg><p class="legend"><span class="lg ok"></span>benar <span class="lg all"></span>total dikerjakan · maks ${mx}/hari</p>`;
+    if (typeof SUMBER !== 'undefined') $('#p-sumber').innerHTML = SUMBER.map(([n, id]) => `<li><a href="https://drive.google.com/drive/folders/${id}" target="_blank" rel="noopener">${n}</a></li>`).join('');
     $('#p-arsip').innerHTML = ARSIP.map(([n, id]) => `<li><a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">${n}</a></li>`).join('');
   }
   $('#p-reset').addEventListener('click', () => ($('#p-confirm').hidden = false));
