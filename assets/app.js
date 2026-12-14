@@ -174,7 +174,7 @@
       lat.answered = true; lat.n++; if (ok) { lat.c++; lat.streak++; } else lat.streak = 0;
       record(lat.cur.topic, ok);
       showFeedback($('#lat-fb'), lat.cur, ok, given);
-      if (ok) { celebrate($('#lat-card'), lat.streak >= 5 ? 70 : 34); if (lat.streak && lat.streak % 5 === 0) Reader.toast(`🔥 ${lat.streak} benar beruntun! Lanjutkan.`); }
+      if (ok) { celebrate($('#lat-card'), lat.streak >= 5 ? 70 : 34); if (lat.streak && lat.streak % 5 === 0) Reader.toast(`${lat.streak} benar berturut-turut.`); }
       else { const c = $('#lat-card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
       checkGoal();
       $('#lat-score').innerHTML = `<b>${lat.c}</b>/${lat.n} benar · beruntun <b>${lat.streak}</b>`;
@@ -224,9 +224,9 @@
     if (TO && TO.finished) return paintResult();
     const hist = S.tryouts.slice(-5).reverse();
     v.querySelector('.to-body').innerHTML = `
+      <header class="page-h"><h1>Tryout</h1><p class="lede">Campuran soal konsep dari arsip (60%) dan soal hitungan acak (40%), sekitar 2 menit per soal seperti OSP/OSN. Pembahasan muncul setelah selesai.</p></header>
       <div class="card setup">
-        <h2>Simulasi tryout</h2>
-        <p class="lede">Campuran soal konsep gaya OSN (60%) dan soal hitungan acak (40%), dengan waktu ±2 menit per soal seperti OSP/OSN. Pembahasan muncul setelah selesai.</p>
+        <h2>Jumlah soal</h2>
         <div class="seg" role="group" aria-label="Jumlah soal">${[10, 20, 30].map((k) => `<button data-n="${k}" aria-pressed="${k === 20}">${k} soal · ${k * 2} menit</button>`).join('')}</div>
         <button class="btn primary big" id="to-start">Mulai tryout</button>
         ${hist.length ? `<h3 class="eyebrow">Riwayat terakhir</h3><ul class="hist">${hist.map((h) => `<li><span>${h.d}</span><span><b>${h.c}</b>/${h.n}</span><span class="muted">${h.m} menit</span></li>`).join('')}</ul>` : ''}
@@ -482,7 +482,7 @@
     const box = ok ? Math.min(5, s.box + 1) : 1;
     S.cards[K.cur.id] = { box, due: dayNum() + (ok ? INTERVAL[box] : 0) };
     save();
-    if (ok && box === 5) Reader.toast('⭐ Rumus ini masuk kotak 5: sudah hafal mantap!');
+    if (ok && box === 5) Reader.toast('Masuk kotak 5. Rumus ini sudah hafal.');
     paintKartu(true);
   }
 
@@ -525,56 +525,43 @@
   const GOAL = 20;
   function streakDays() { let n = 0; for (let d = new Date(); ; d.setDate(d.getDate() - 1)) { const k = ymd(d); if (S.days[k]) n++; else if (k !== today()) break; } return n; }
   function paintStreak() { const n = streakDays(); $('#rail-streak').innerHTML = `<svg><use href="#i-flame"/></svg><span>${n ? n + ' hari beruntun' : 'Mulai streak'}</span>`; }
-  function checkGoal() { const d = S.days[today()]; if (d && d.n === GOAL) { Reader.toast(`🎯 Target harian ${GOAL} soal tercapai!`); celebrate(null, 120); } }
+  function checkGoal() { const d = S.days[today()]; if (d && d.n === GOAL) { Reader.toast(`Target harian ${GOAL} soal tercapai.`); } }
   const ring = (frac, label) => { const C = 2 * Math.PI * 22; return `<span class="ring"><svg viewBox="0 0 52 52"><circle class="bg" cx="26" cy="26" r="22"/><circle class="fg" cx="26" cy="26" r="22" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - Math.min(1, frac))).toFixed(1)}"/></svg><i>${label}</i></span>`; };
   function renderBeranda() {
     const h = new Date().getHours();
-    const sapa = h < 4 ? 'Masih begadang, calon medalis? Jangan lupa tidur' : (h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam') + ', calon medalis';
-    $('#hero-hi').textContent = sapa + ' ✦';
+    const sapa = h < 4 ? 'Sudah lewat tengah malam' : h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam';
+    const tgl = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    $('#hero-hi').textContent = `${tgl} · ${sapa}`;
+    const nb = $('#n-bank'); if (nb) nb.textContent = BANK.length;
+    const nc = $('#n-cards'); if (nc) nc.textContent = CARDS.length;
     const tot = Object.values(S.stats).reduce((a, s) => ({ n: a.n + s.n, c: a.c + s.c }), { n: 0, c: 0 });
     const td = S.days[today()] || { n: 0, c: 0 };
     const streak = streakDays();
-    $('#hero-chips').innerHTML = `<span class="hchip"><svg><use href="#i-flame"/></svg><b>${streak}</b> hari beruntun</span><span class="hchip"><svg><use href="#i-target"/></svg><b>${tot.n}</b> soal dikerjakan</span><span class="hchip"><svg><use href="#i-check"/></svg>akurasi <b>${tot.n ? Math.round(tot.c / tot.n * 100) + '%' : '–'}</b></span>`;
+    $('#hero-chips').innerHTML = `<span class="hchip"><b>${streak}</b>hari beruntun</span><span class="hchip"><b>${tot.n}</b>soal dikerjakan</span><span class="hchip"><b>${tot.n ? Math.round(tot.c / tot.n * 100) + '%' : '–'}</b>akurasi</span>`;
     const due = CARDS.filter((c) => cardState(c.id).due <= dayNum()).length;
     const lr = Reader.lastRead();
     let osn = null; try { osn = localStorage.getItem('osnlab.osnDate'); } catch (e) { /* abaikan */ }
     const daysLeft = osn ? Math.ceil((new Date(osn + 'T00:00:00') - new Date(today() + 'T00:00:00')) / 86400000) : null;
+    const goalPct = Math.min(100, Math.round(td.n / GOAL * 100));
     $('#home-tiles').innerHTML = `
-      <a class="tile" href="#latihan" style="--c:var(--brand)">${ring(td.n / GOAL, Math.min(100, Math.round(td.n / GOAL * 100)) + '%')}<b>${td.n}<small> / ${GOAL}</small></b><span class="l">soal hari ini${td.n >= GOAL ? ' · target tercapai!' : ''}</span></a>
-      <a class="tile" href="#kartu" style="--c:var(--rose)"><span class="t-ic"><svg><use href="#i-cards"/></svg></span><b>${due}</b><span class="l">kartu rumus jatuh tempo</span></a>
-      <a class="tile" href="#baca" style="--c:var(--sun-ink)"><span class="t-ic"><svg><use href="#i-read"/></svg></span><b${lr.has ? '' : ' class="txt"'}>${lr.has ? esc(lr.book.short) + ' <small>hal. ' + lr.page + '</small>' : 'Ruang baca'}</b><span class="l">${lr.has ? 'lanjut dari halaman terakhir' : 'buka PDF Mankiw/Pindyck'} · ${Reader.bmCount()} bookmark</span></a>
-      <div class="tile" style="--c:var(--violet)"><span class="t-ic"><svg><use href="#i-timer"/></svg></span><b${daysLeft == null || daysLeft <= 0 ? ' class="txt"' : ''}>${daysLeft == null ? 'Hitung mundur OSN' : daysLeft > 0 ? daysLeft + ' <small>hari lagi</small>' : daysLeft === 0 ? 'Hari ini!' : 'Sudah lewat'}</b><span class="l"><label class="sr" for="osn-date">Tanggal OSN</label><input type="date" id="osn-date" value="${osn || ''}" title="Atur tanggal lomba"></span></div>`;
+      <a class="tile" href="#latihan"><span class="l">Hari ini</span><b>${td.n}<small>/ ${GOAL} soal</small></b><span class="meter"><i style="width:${goalPct}%"></i></span><span class="l">${td.n >= GOAL ? 'Target harian tercapai.' : `${GOAL - td.n} soal lagi untuk target harian`}</span></a>
+      <a class="tile" href="#kartu"><span class="l">Kartu rumus</span><b>${due}<small>jatuh tempo</small></b><span class="l">${due ? 'Ulangi sebelum lupa' : 'Tidak ada yang perlu diulang'}</span></a>
+      <a class="tile" href="#baca"><span class="l">Terakhir dibaca</span><b${lr.has ? '' : ' class="txt"'}>${lr.has ? esc(lr.book.short) + '<small>hal. ' + lr.page + '</small>' : 'Belum ada'}</b><span class="l">${lr.has ? 'Lanjut dari halaman terakhir' : 'Buka PDF Mankiw atau Pindyck'} · ${Reader.bmCount()} bookmark</span></a>
+      <div class="tile"><span class="l">OSN</span><b${daysLeft == null || daysLeft <= 0 ? ' class="txt"' : ''}>${daysLeft == null ? 'Atur tanggal' : daysLeft > 0 ? daysLeft + '<small>hari lagi</small>' : daysLeft === 0 ? 'Hari ini' : 'Sudah lewat'}</b><span class="l"><label class="sr" for="osn-date">Tanggal OSN</label><input type="date" id="osn-date" value="${osn || ''}" title="Atur tanggal lomba"></span></div>`;
     $('#osn-date').addEventListener('change', (e) => { try { if (e.target.value) localStorage.setItem('osnlab.osnDate', e.target.value); else localStorage.removeItem('osnlab.osnDate'); } catch (er) { /* abaikan */ } renderBeranda(); });
     // jebakan hari ini (berganti tiap hari)
     const traps = TOPICS.flatMap((t) => t.trap.map((x) => [t, x]));
     const [tt, tx] = traps[dayNum() % traps.length];
-    $('#home-tip').innerHTML = `<p class="eyebrow"><svg><use href="#i-spark"/></svg>Jebakan hari ini</p><p class="big">${tx}</p><div class="row"><span class="chip" style="cursor:default"><span class="dot" style="--c:var(--${tt.grp === 'Mikro' ? 'brand' : tt.grp === 'Makro' ? 'violet' : 'mint'})"></span>${tt.t}</span><button class="btn" id="tip-go">Latihan topik ini →</button></div>`;
+    $('#home-tip').innerHTML = `<p class="eyebrow">Jebakan hari ini</p><p class="big">${tx}</p><div class="row"><button class="btn" id="tip-go">Latihan topik ini</button><span class="tp-topic">${tt.t}</span></div>`;
     $('#tip-go').addEventListener('click', () => { lat.topic = tt.id; lat.cur = null; go('latihan'); });
     const weak = TOPICS.filter((t) => S.stats[t.id] && S.stats[t.id].n >= 3).sort((a, b) => acc(a.id) - acc(b.id)).slice(0, 4);
     const fresh = TOPICS.filter((t) => !S.stats[t.id]).slice(0, 6 - weak.length);
-    $('#home-weak').innerHTML = `<h2>Fokus berikutnya</h2><p class="muted small" style="margin-top:4px">${weak.length ? 'Topik dengan akurasi terendah, lalu topik yang belum disentuh.' : 'Belum ada data latihan. Coba mulai dari topik ini:'}</p><div class="chips">${[...weak.map((t) => [t, pct(acc(t.id))]), ...fresh.map((t) => [t, 'baru'])].map(([t, v]) => `<button class="chip" data-t="${t.id}"><span class="dot" style="--c:var(--${t.grp === 'Mikro' ? 'brand' : t.grp === 'Makro' ? 'violet' : 'mint'})"></span>${t.t}<small>${v}</small></button>`).join('')}</div>`;
+    $('#home-weak').innerHTML = `<h2>Fokus berikutnya</h2><p class="muted small" style="margin-top:4px">${weak.length ? 'Topik dengan akurasi terendah, lalu topik yang belum disentuh.' : 'Belum ada data latihan. Mulai dari urutan buku:'}</p><div class="chips">${[...weak.map((t) => [t, pct(acc(t.id))]), ...fresh.map((t) => [t, 'belum'])].map(([t, v]) => `<button class="chip" data-t="${t.id}"><span>${t.t}</span><small>${v}</small></button>`).join('')}</div>`;
     $$('#home-weak .chip').forEach((b) => b.addEventListener('click', () => { curTopic = b.dataset.t; go('materi'); }));
   }
 
-  /* ---------- Perayaan kecil ---------- */
-  const CONF = ['#3b5bfd', '#ff6a3d', '#ffbf2e', '#0ea875', '#7c5cff', '#e8395a'];
-  function celebrate(el, n = 40) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2 - 1, top: innerHeight / 3, width: 2, height: 2 };
-    const cx = r.left + r.width / 2, cy = r.top + Math.min(r.height / 2, 120);
-    for (let i = 0; i < n; i++) {
-      const p = document.createElement('i'); p.className = 'confetti';
-      p.style.background = CONF[i % CONF.length];
-      if (i % 3 === 0) p.style.borderRadius = '50%';
-      document.body.appendChild(p);
-      const ang = Math.random() * Math.PI * 2, sp = 120 + Math.random() * 260;
-      const dx = Math.cos(ang) * sp, dy = Math.sin(ang) * sp - 160;
-      p.animate([
-        { transform: `translate(${cx}px, ${cy}px) rotate(0deg)`, opacity: 1 },
-        { transform: `translate(${cx + dx}px, ${cy + dy + 260}px) rotate(${Math.random() * 720 - 360}deg)`, opacity: 0 },
-      ], { duration: 900 + Math.random() * 700, easing: 'cubic-bezier(.15,.6,.35,1)' }).onfinish = () => p.remove();
-    }
-  }
+  /* ---------- Tanpa konfeti: cukup toast ---------- */
+  function celebrate() {}
 
   /* ---------- Navigasi & tema ---------- */
   document.addEventListener('click', (e) => {

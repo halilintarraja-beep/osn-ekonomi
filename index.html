@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lab Ekonomi OSN</title>
 <meta name="description" content="Belajar Olimpiade Sains Nasional Ekonomi: materi Mankiw & Pindyck, soal hitungan tak terbatas, tryout berwaktu, lab grafik, kartu rumus, dan ruang baca buku dengan bookmark.">
-<meta name="theme-color" content="#0e1433">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script>try{const t=localStorage.getItem('osnlab.theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -49,8 +50,8 @@
 <!-- ===== Sidebar (desktop) ===== -->
 <aside class="rail" aria-label="Navigasi utama">
   <a class="brand" href="#beranda" aria-label="Lab Ekonomi OSN, beranda">
-    <span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5bfd"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><path d="M10 10c4 13 10 18 20 20" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M10 30c8-2 15-8 20-20" stroke="#ffbf2e" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="20.2" cy="22.6" r="3" fill="#ff6a3d" stroke="#fff" stroke-width="1.6"/></svg></span>
-    <span><b>Lab Ekonomi</b><small>Persiapan OSN</small></span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect class="lg-bg" width="32" height="32" rx="5"/><path class="lg-d" d="M8 8.5 24 23.5" stroke-width="2.2" stroke-linecap="round"/><path class="lg-s" d="M8 23.5 24 8.5" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    <span><b>Lab Ekonomi</b><small>catatan OSN</small></span>
   </a>
   <nav class="rail-nav">
     <a href="#beranda" data-nav="beranda"><svg><use href="#i-home"/></svg>Beranda</a>
@@ -70,7 +71,7 @@
 
 <!-- ===== Top bar (mobile) ===== -->
 <header class="mbar">
-  <a class="brand" href="#beranda" aria-label="Beranda"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M10 10c4 13 10 18 20 20" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M10 30c8-2 15-8 20-20" stroke="#ffbf2e" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="20.2" cy="22.6" r="3" fill="#ff6a3d" stroke="#fff" stroke-width="1.6"/></svg></span><b>Lab Ekonomi</b></a>
+  <a class="brand" href="#beranda" aria-label="Beranda"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect class="lg-bg" width="32" height="32" rx="5"/><path class="lg-d" d="M8 8.5 24 23.5" stroke-width="2.2" stroke-linecap="round"/><path class="lg-s" d="M8 23.5 24 8.5" stroke-width="2.2" stroke-linecap="round"/></svg></span><b>Lab Ekonomi</b></a>
   <span class="mbar-title" id="mbar-title"></span>
   <button class="icon-btn theme-btn" type="button" aria-label="Ganti tema terang/gelap"><svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg></button>
 </header>
@@ -79,41 +80,32 @@
   <!-- BERANDA -->
   <section class="view" id="v-beranda" data-title="Beranda">
     <div class="hero">
-      <div class="hero-blob b1"></div><div class="hero-blob b2"></div><div class="hero-blob b3"></div>
       <div class="hero-copy">
-        <p class="hero-hi" id="hero-hi">Halo</p>
-        <h1>Kuasai ekonomi OSN, <em>satu kurva</em> setiap hari.</h1>
-        <p class="hero-sub">Materi dari Mankiw, Pindyck &amp; CORE, soal hitungan yang tak pernah habis, tryout berwaktu, dan ruang baca dengan bookmark, semua di satu tempat.</p>
+        <p class="hero-hi" id="hero-hi"></p>
+        <h1>Catatan belajar <em>OSN Ekonomi</em></h1>
+        <p class="hero-sub">Ringkasan materi dari Mankiw, Pindyck, dan CORE, soal hitungan yang angkanya berganti setiap kali, tryout berwaktu, dan ruang baca untuk PDF bukumu sendiri.</p>
         <div class="hero-cta">
-          <a class="btn sun big" href="#latihan">Mulai latihan</a>
-          <a class="btn glass big" href="#baca"><svg><use href="#i-read"/></svg>Ruang baca</a>
+          <a class="btn primary big" href="#latihan">Mulai latihan</a>
+          <a class="btn big" href="#baca">Lanjut membaca</a>
         </div>
         <div class="hero-chips" id="hero-chips"></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 360 300" class="sd-anim">
-          <defs>
-            <linearGradient id="gD" x1="0" x2="1"><stop offset="0" stop-color="#8aa0ff"/><stop offset="1" stop-color="#4f6cff"/></linearGradient>
-            <linearGradient id="gS" x1="0" x2="1"><stop offset="0" stop-color="#ffb199"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient>
-            <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="rgba(255,255,255,.14)"/></pattern>
-          </defs>
-          <rect x="34" y="14" width="310" height="252" fill="url(#dots)"/>
-          <path d="M34 14v252h312" class="ax"/>
-          <text x="22" y="24" class="axl">P</text><text x="340" y="286" class="axl">Q</text>
+      <figure class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 290" class="sd-anim">
+          <path d="M34 14v246h312" class="ax"/>
+          <text x="16" y="26" class="axl">P</text><text x="338" y="282" class="axl">Q</text>
           <polygon class="cs" points="34,44 34,140 168,140"/>
           <polygon class="ps" points="34,140 34,236 168,140"/>
           <path class="cv d" d="M34 44 L316 246"/>
           <path class="cv s" d="M34 236 L316 34"/>
           <path class="cv s2" d="M34 196 L290 13"/>
-          <path class="guide" d="M168 140V266M168 140H34"/>
-          <circle class="eq-ring" cx="168" cy="140" r="8"/>
-          <circle class="eq" cx="168" cy="140" r="6"/>
-          <text x="300" y="232" class="cl d">D</text><text x="300" y="58" class="cl s">S</text><text x="250" y="24" class="cl s2t">S + t</text>
+          <path class="guide" d="M168 140V260M168 140H34"/>
+          <circle class="eq" cx="168" cy="140" r="4.5"/>
+          <text x="22" y="144" class="tkl" text-anchor="end">P*</text><text x="168" y="276" class="tkl" text-anchor="middle">Q*</text>
+          <text x="302" y="232" class="cl d">D</text><text x="300" y="58" class="cl s">S</text><text x="236" y="26" class="s2t">S + t</text>
         </svg>
-        <span class="float f1">MR = MC</span>
-        <span class="float f2">ε = %ΔQ / %ΔP</span>
-        <span class="float f3">Y = C + I + G + NX</span>
-      </div>
+        <figcaption><b>Gbr. 1</b> Pajak per unit menggeser kurva penawaran ke atas sejauh t.</figcaption>
+      </figure>
     </div>
 
     <div class="tiles" id="home-tiles"></div>
@@ -123,20 +115,20 @@
       <div class="card" id="home-weak"></div>
     </div>
 
-    <h2 class="sec-h">Jelajahi</h2>
-    <div class="feature-grid">
-      <a class="feature" href="#materi" style="--c:var(--brand)"><span class="f-ic"><svg><use href="#i-book"/></svg></span><b>Materi</b><span>23 topik dengan inti konsep, rumus, jebakan, dan halaman buku yang tepat.</span></a>
-      <a class="feature" href="#latihan" style="--c:var(--coral)"><span class="f-ic"><svg><use href="#i-target"/></svg></span><b>Latihan</b><span>107 soal konsep gaya OSN plus 40 jenis soal hitungan acak, lengkap dengan langkah.</span></a>
-      <a class="feature" href="#tryout" style="--c:var(--violet)"><span class="f-ic"><svg><use href="#i-timer"/></svg></span><b>Tryout</b><span>Simulasi berwaktu 10–30 soal dengan nilai per topik dan pembahasan.</span></a>
-      <a class="feature" href="#baca" style="--c:var(--sun-ink)"><span class="f-ic"><svg><use href="#i-read"/></svg></span><b>Ruang baca</b><span>Baca PDF Mankiw/Pindyck di sini, lompat ke bab, simpan bookmark &amp; catatan.</span></a>
-      <a class="feature" href="#lab" style="--c:var(--mint)"><span class="f-ic"><svg><use href="#i-chart"/></svg></span><b>Lab grafik</b><span>Geser pajak, subsidi, harga maks/min, dan lihat surplus &amp; DWL berubah.</span></a>
-      <a class="feature" href="#kartu" style="--c:var(--rose)"><span class="f-ic"><svg><use href="#i-cards"/></svg></span><b>Kartu rumus</b><span>91 rumus dengan sistem Leitner supaya hafal jangka panjang.</span></a>
-    </div>
+    <h2 class="sec-h">Daftar isi</h2>
+    <ol class="contents">
+      <li><a href="#materi"><span class="no">01</span><b>Materi</b><span class="d">23 topik: inti konsep, rumus, jebakan soal, dan halaman buku yang tepat.</span><span class="arr">→</span></a></li>
+      <li><a href="#latihan"><span class="no">02</span><b>Latihan</b><span class="d"><span id="n-bank">200+</span> soal konsep dari arsip OSN/OSK/OSP dan 40 jenis soal hitungan acak.</span><span class="arr">→</span></a></li>
+      <li><a href="#tryout"><span class="no">03</span><b>Tryout</b><span class="d">Simulasi 10, 20, atau 30 soal dengan waktu, nilai per topik, dan pembahasan.</span><span class="arr">→</span></a></li>
+      <li><a href="#baca"><span class="no">04</span><b>Ruang baca</b><span class="d">Buka PDF Mankiw atau Pindyck, lompat ke bab, simpan bookmark dan catatan.</span><span class="arr">→</span></a></li>
+      <li><a href="#lab"><span class="no">05</span><b>Lab grafik</b><span class="d">Atur pajak, subsidi, dan harga maksimum/minimum; lihat surplus dan DWL berubah.</span><span class="arr">→</span></a></li>
+      <li><a href="#kartu"><span class="no">06</span><b>Kartu rumus</b><span class="d"><span id="n-cards">91</span> rumus dengan pengulangan berjarak (sistem Leitner).</span><span class="arr">→</span></a></li>
+    </ol>
   </section>
 
   <!-- MATERI -->
   <section class="view" id="v-materi" data-title="Materi" hidden>
-    <header class="page-h"><p class="eyebrow">Materi</p><h1>Peta materi OSN Ekonomi</h1><p class="lede">Pilih topik untuk melihat inti konsep, rumus, jebakan soal, dan bacaan yang langsung membuka halaman bukunya di ruang baca.</p></header>
+    <header class="page-h"><p class="eyebrow">Materi</p><h1>Materi</h1><p class="lede">Pilih topik untuk melihat inti konsep, rumus, dan jebakan soal. Tombol <i>Baca</i> membuka halaman bukunya langsung di ruang baca.</p></header>
     <div class="stats" id="materi-status"></div>
     <div class="mobile-pick"><label for="topic-select" class="eyebrow">Pilih topik</label><select id="topic-select"></select></div>
     <div class="materi">
@@ -147,7 +139,7 @@
 
   <!-- LATIHAN -->
   <section class="view" id="v-latihan" data-title="Latihan" hidden>
-    <header class="page-h"><p class="eyebrow">Latihan</p><h1>Latihan tanpa batas</h1></header>
+    <header class="page-h"><p class="eyebrow">Latihan</p><h1>Latihan</h1><p class="lede">Pilih topik dan jenis soal. Soal hitungan dibuat ulang dengan angka baru setiap kali, jadi tidak akan habis.</p></header>
     <div class="toolbar card slim">
       <label for="lat-topic" class="sr">Topik</label><select id="lat-topic"></select>
       <div class="seg" id="lat-mode" role="group" aria-label="Jenis soal"><button data-m="campur">Campur</button><button data-m="hitung">Hitungan</button><button data-m="konsep">Konsep</button></div>
@@ -156,7 +148,7 @@
       <button class="btn" id="lat-skip">Lewati</button>
     </div>
     <div class="card qcard" id="lat-card"></div>
-    <p class="muted small">Soal hitungan dibangkitkan acak dengan angka yang selalu baru. Jawaban desimal boleh memakai koma atau titik; selisih pembulatan kecil (±0,5%) tetap dianggap benar.</p>
+    <p class="muted small">Jawaban desimal boleh memakai koma atau titik. Selisih pembulatan sampai ±0,5% tetap dianggap benar.</p>
   </section>
 
   <!-- TRYOUT -->
@@ -203,7 +195,7 @@
 
   <!-- LAB -->
   <section class="view" id="v-lab" data-title="Lab grafik" hidden>
-    <header class="page-h"><p class="eyebrow">Lab grafik</p><h1>Mainkan kurvanya</h1><p class="lede">Atur permintaan, penawaran, dan kebijakan pemerintah. Grafik dan angka surplus berubah seketika.</p></header>
+    <header class="page-h"><p class="eyebrow">Lab grafik</p><h1>Lab grafik</h1><p class="lede">Atur permintaan, penawaran, dan kebijakan pemerintah. Grafik dan angka surplus berubah seketika.</p></header>
     <div class="lab">
       <div class="card chart"><div id="lab-chart"></div><p class="legend"><span class="lg" style="background:var(--demand-soft);border:1px solid var(--demand)"></span>Surplus konsumen<span class="lg" style="background:var(--supply-soft);border:1px solid var(--supply);margin-left:8px"></span>Surplus produsen<span class="lg" style="background:var(--gov-soft);border:1px solid var(--gov);margin-left:8px"></span>Pemerintah<span class="lg" style="background:var(--bad-soft);border:1px solid var(--bad);margin-left:8px"></span>Deadweight loss</p></div>
       <div class="controls"><div class="card controls" id="lab-controls"></div><div class="card" id="lab-out"></div></div>
@@ -218,16 +210,16 @@
 
   <!-- KARTU -->
   <section class="view" id="v-kartu" data-title="Kartu rumus" hidden>
-    <header class="page-h"><p class="eyebrow">Kartu rumus</p><h1>Hafalkan rumus dengan Leitner</h1></header>
+    <header class="page-h"><p class="eyebrow">Kartu rumus</p><h1>Kartu rumus</h1><p class="lede">Kartu yang sudah hafal naik kotak dan muncul makin jarang. Kartu yang lupa kembali ke kotak 1.</p></header>
     <div class="toolbar card slim"><label for="k-topic" class="sr">Dek</label><select id="k-topic"></select><span class="grow"></span><span class="score-line" id="k-due"></span></div>
     <div id="k-card"></div>
     <div class="boxes" id="k-boxes"></div>
-    <p class="muted small">Kartu yang hafal naik kotak dan diulang makin jarang (1, 2, 4, 8, 16 hari); kartu yang lupa kembali ke kotak 1.</p>
+    <p class="muted small">Jarak ulang per kotak: 1, 2, 4, 8, dan 16 hari.</p>
   </section>
 
   <!-- PROGRES -->
   <section class="view" id="v-progres" data-title="Progres" hidden>
-    <header class="page-h"><p class="eyebrow">Progres</p><h1>Perjalanan belajarmu</h1></header>
+    <header class="page-h"><p class="eyebrow">Progres</p><h1>Progres</h1><p class="lede">Semua angka di sini dihitung dari latihan dan tryout di browser ini.</p></header>
     <div class="stats" id="p-stats"></div>
     <div class="prog">
       <div class="card"><h2>Penguasaan per topik</h2><p class="muted small" style="margin:4px 0 16px">Akurasi dari semua latihan &amp; tryout. Angka dalam kurung = jumlah soal.</p><div id="p-bars"></div></div>
@@ -235,7 +227,7 @@
         <div class="card"><h2>Latih berikutnya</h2><ul class="recs" id="p-next"></ul></div>
         <div class="card"><h2>14 hari terakhir</h2><div id="p-days"></div></div>
         <div class="card"><h2>Arsip soal di Drive</h2><ul class="arsip" id="p-arsip"></ul></div>
-        <div class="card"><h2>Folder pelatihan (Economics 9708)</h2><p class="small">Materi Scuola, KOJA, Finance, rekaman Zoom, dan arsip soal dari dokumen Drive-mu.</p><ul class="arsip" id="p-sumber"></ul></div>
+        <div class="card"><h2>Folder pelatihan</h2><p class="muted small" style="margin-top:4px">Dari dokumen <i>Economics 9708</i>: Scuola, KOJA, Finance, rekaman Zoom, dan arsip soal.</p><ul class="arsip" id="p-sumber"></ul></div>
         <div class="card"><div class="danger-zone"><span class="muted small">Progres, bookmark, dan PDF tersimpan di browser ini saja.</span><button class="btn danger" id="p-reset">Hapus progres</button></div>
           <div class="confirm" id="p-confirm" hidden style="margin-top:12px"><p>Semua statistik, kartu, dan riwayat tryout akan dihapus (bookmark tetap).</p><button class="btn danger" id="p-reset-yes">Ya, hapus</button><button class="btn" id="p-reset-no">Batal</button></div></div>
       </div>

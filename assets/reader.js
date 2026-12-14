@@ -7,11 +7,11 @@
   const WORKER = 'assets/pdfjs/pdf.worker.min.js';
 
   const BOOKS = {
-    mankiw: { title: 'Principles of Economics', short: 'Mankiw', author: 'N. Gregory Mankiw', ed: 'Cengage 2021 · 855 hal.', color: '#3b5bfd', map: BOOK_MAP.mankiw, drive: DRIVE.mankiw, printOff: 37 },
-    pindyck: { title: 'Microeconomics', short: 'Pindyck', author: 'Pindyck & Rubinfeld', ed: 'Edisi 9', color: '#f2603a', map: BOOK_MAP.pindyck, drive: DRIVE.pindyck, printOff: 2 },
-    lain: { title: 'Buku lain', short: 'PDF lain', author: 'PDF apa saja dari perangkatmu', ed: 'Mis. soal OSN, modul, CORE', color: '#0ea875', map: [], printOff: 0 },
+    mankiw: { title: 'Principles of Economics', short: 'Mankiw', author: 'N. Gregory Mankiw', ed: 'Cengage 2021 · 855 hal.', color: '#284a7a', map: BOOK_MAP.mankiw, drive: DRIVE.mankiw, printOff: 37 },
+    pindyck: { title: 'Microeconomics', short: 'Pindyck', author: 'Pindyck & Rubinfeld', ed: 'Edisi 9', color: '#8f3a25', map: BOOK_MAP.pindyck, drive: DRIVE.pindyck, printOff: 2 },
+    lain: { title: 'Buku lain', short: 'PDF lain', author: 'PDF apa saja dari perangkatmu', ed: 'Mis. soal OSN, modul, CORE', color: '#2e6a53', map: [], printOff: 0 },
   };
-  const COLORS = [['#ffbf2e', 'Kuning'], ['#3b5bfd', 'Biru'], ['#f2603a', 'Koral'], ['#0ea875', 'Hijau'], ['#7c5cff', 'Ungu']];
+  const COLORS = [['#d9b33a', 'Kuning'], ['#284a7a', 'Biru'], ['#a8432a', 'Merah bata'], ['#2e6a53', 'Hijau'], ['#77736a', 'Abu-abu']];
 
   /* ---------- state per perangkat ---------- */
   const KEY = 'osnlab.reader.v1';
@@ -198,7 +198,7 @@
       </button>`).join('');
     const done = Object.values(R.core).filter(Boolean).length;
     const core = `<div class="card slim" style="--bc:var(--mint);display:grid;gap:8px;box-shadow:none;background:var(--surface-2)">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:.92rem">CORE · The Economy</b><span class="chip" style="cursor:default;padding:3px 9px;font-size:.74rem"><span class="dot" style="--c:var(--mint)"></span>${done}/${CORE_UNITS.length} unit</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font:500 1rem var(--f-display)">CORE · The Economy</b><span class="sb-state${done ? '' : ' off'}">${done}/${CORE_UNITS.length} unit</span></div>
         <p class="panel-note" style="padding:0">Buku daring gratis. Centang unit yang sudah kamu baca.</p>
         <a class="btn" href="${CORE_URL}" target="_blank" rel="noopener" style="justify-self:start"><svg><use href="#i-ext"/></svg>Buka CORE</a>
         <div class="core-list">${CORE_UNITS.map(([n, t]) => `<label class="core-item"><input type="checkbox" data-core="${n}"${R.core[n] ? ' checked' : ''}><a href="${CORE_URL}" target="_blank" rel="noopener">${esc(t)}</a><span class="n">U${n}</span></label>`).join('')}</div>
